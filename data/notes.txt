@@ -1,0 +1,162 @@
+ORBITALIS: KNOWLEDGE BASE FOR RAG EVALUATION
+
+Document purpose
+This document is a self-contained fictional knowledge base designed for testing a Retrieval-Augmented Generation (RAG) system. The facts below are intentionally specific. A system evaluated against this document should answer from these facts and should not invent information that is not stated here.
+
+1. ORGANIZATION OVERVIEW
+
+Orbitalis is a fictional environmental technology organization founded in 2018. Its headquarters are in the city of Velaris, while its engineering laboratory is located in Northbridge. Orbitalis develops monitoring systems for urban water quality. Its main product family is called AquaTrace.
+
+The organization has three main departments: Field Operations, Systems Engineering, and Data Services. Field Operations installs and maintains physical monitoring stations. Systems Engineering develops the hardware, firmware, and communication software. Data Services maintains the data platform, dashboards, reports, and analytical pipelines.
+
+Orbitalis uses a blue triangle as its internal project symbol. The triangle is not the company's logo and is used only in technical documentation and training material.
+
+The organization has a stated operating principle called "measure before intervention." In internal documentation, this means that operational decisions should be based on collected measurements whenever practical rather than on assumptions or isolated observations.
+
+2. AQUATRACE PRODUCT
+
+AquaTrace is a modular water-quality monitoring platform. A standard station measures water temperature, electrical conductivity, turbidity, and dissolved oxygen. Some stations also include a nitrate sensor, but nitrate measurement is an optional module and is not present in every station.
+
+Each AquaTrace station contains a sensor assembly, a controller, a power unit, and a communications module. The controller records sensor readings and sends them to the Orbitalis data platform. The standard reporting interval is 15 minutes.
+
+A station can continue collecting measurements when its network connection is temporarily unavailable. In offline mode, the controller stores measurements locally. When connectivity is restored, the stored measurements are uploaded in chronological order. The local storage capacity is 96 hours of standard measurements.
+
+AquaTrace stations are identified by a station ID. The ID format consists of the prefix "AT-" followed by six digits, for example AT-184205. Station IDs are unique within the Orbitalis platform.
+
+3. SENSOR MEASUREMENTS
+
+Temperature is recorded in degrees Celsius. Electrical conductivity is recorded in microsiemens per centimeter (µS/cm). Turbidity is recorded in nephelometric turbidity units (NTU). Dissolved oxygen is recorded in milligrams per liter (mg/L). Nitrate, when installed, is recorded in milligrams per liter (mg/L).
+
+The standard station does not directly measure water flow rate. Flow information can be added from a separate compatible flow meter, but the flow meter is not part of the standard AquaTrace station.
+
+A measurement is considered valid only when the sensor reports a value and the controller records a valid timestamp. If the timestamp is missing, the measurement is marked "incomplete" by the data pipeline.
+
+4. ALERTS AND THRESHOLDS
+
+AquaTrace supports threshold alerts. An alert rule contains a metric, a comparison operator, a threshold value, and an activation state. For example, a turbidity rule may be configured as "greater than 25 NTU."
+
+The platform supports three alert states: active, acknowledged, and resolved. An active alert indicates that the triggering condition has been detected and has not yet been acknowledged. An acknowledged alert has been reviewed by an operator. A resolved alert indicates that the triggering condition is no longer present and the alert has been closed.
+
+An alert does not automatically mean that contamination has occurred. Internal documentation describes alerts as signals that require interpretation and, where appropriate, field verification.
+
+5. COMMUNICATION
+
+AquaTrace stations normally communicate with the Orbitalis platform using MQTT over TLS. MQTT is used for lightweight telemetry transmission. HTTPS is used by administrative web applications and by selected device-management operations.
+
+Each station authenticates to the platform with a device credential. Credentials are not embedded in the station ID. The station ID identifies the device, while the credential is used for authentication.
+
+If a station loses network connectivity, it does not immediately enter an error state. It first continues local collection. A connectivity warning is generated when the outage lasts longer than 30 minutes.
+
+6. POWER AND MAINTENANCE
+
+AquaTrace stations can operate from mains power or from a solar-assisted battery system. The solar-assisted configuration includes a rechargeable battery.
+
+Preventive maintenance is scheduled every six months. Maintenance normally includes sensor inspection, enclosure inspection, connector inspection, and verification of the station clock. Calibration requirements depend on the sensor type and are not automatically identical for all sensors.
+
+The standard enclosure is rated IP67. This rating indicates protection against dust ingress and temporary immersion under the conditions specified by the relevant protection standard. The rating does not mean that the station can be permanently submerged.
+
+7. DATA PLATFORM
+
+The Orbitalis data platform stores raw measurements separately from processed measurements. Raw measurements preserve the values received from stations. Processed measurements may include quality flags, unit normalization, and derived fields.
+
+Every processed measurement retains a reference to its source station and original timestamp. Data Services uses these relationships to trace dashboard values back to source records.
+
+The platform retains raw measurement data for five years. Processed summaries used for routine dashboards are retained for seven years.
+
+A daily aggregation contains the minimum value, maximum value, arithmetic mean, and number of valid measurements for each supported metric. The aggregation does not replace the underlying raw measurements.
+
+8. DATA QUALITY FLAGS
+
+The data pipeline can assign several quality flags. "VALID" means that the measurement passed the standard automated checks. "INCOMPLETE" means that required information, such as a timestamp, is missing. "OUTLIER" means that the value falls outside the automated statistical screening range. "CALIBRATION_DUE" indicates that the associated sensor requires calibration according to the maintenance schedule.
+
+A measurement can have more than one quality flag. For example, a value can be marked OUTLIER and CALIBRATION_DUE at the same time.
+
+Quality flags do not alter the original raw value. They describe the status of the measurement.
+
+9. USER ROLES
+
+The platform defines four standard user roles.
+
+Viewer users can view stations, measurements, dashboards, and reports. They cannot change station configuration.
+
+Operator users can acknowledge and resolve alerts and can record field-maintenance activities. They cannot create new platform users.
+
+Engineer users can change approved station configuration and manage device credentials. Engineer actions are logged.
+
+Administrator users can manage platform users, assign roles, and modify organization-wide settings. Administrator actions are logged.
+
+10. REPORTING
+
+Orbitalis produces a weekly water-quality report every Monday at 08:00 local time. The report covers the previous Monday through Sunday.
+
+The weekly report includes station availability, measurement completeness, alert counts, and selected water-quality summaries. It does not automatically classify a water body as safe or unsafe.
+
+A monthly operations report is generated on the first business day of each month. It includes maintenance activity, communication outages, and unresolved alerts from the previous month.
+
+11. STATION EXAMPLE
+
+Station AT-184205 is installed at Rivergate East. It is a standard AquaTrace station with temperature, electrical conductivity, turbidity, and dissolved oxygen sensors. It does not have the optional nitrate module.
+
+The station reports every 15 minutes. Its maintenance schedule is January and July of each year. The station uses a solar-assisted battery system.
+
+In one documented test scenario, AT-184205 recorded turbidity values of 12 NTU, 14 NTU, 31 NTU, and 28 NTU across four consecutive reporting intervals. The configured turbidity alert threshold was greater than 25 NTU. Therefore, the third and fourth readings met the configured alert condition.
+
+In that same test scenario, the station temporarily lost network connectivity after the fourth reading. The controller continued local collection, so the loss of connectivity did not by itself make the measurements invalid.
+
+12. STATION EXAMPLE: AT-771430
+
+Station AT-771430 is installed at Lake Meridian North. It has the standard four sensors plus the optional nitrate module.
+
+Its standard reporting interval is 15 minutes. The station uses mains power. Its configured turbidity threshold is greater than 18 NTU.
+
+During a maintenance review, the following observations were recorded: the enclosure was intact, one connector showed corrosion, the sensor clock was five minutes slow, and the dissolved-oxygen sensor was within its calibration interval.
+
+The corrosion finding requires maintenance attention. The slow clock is relevant because timestamps are used for measurement validity and data traceability.
+
+13. SECURITY AND LOGGING
+
+Engineer and administrator configuration changes are recorded in an audit log. Each audit entry includes the user identity, action type, affected resource, and timestamp.
+
+Device credentials must not be stored in ordinary station metadata fields. The platform treats credentials as security-sensitive configuration.
+
+The station ID is not considered a secret. It may appear in dashboards, reports, and maintenance records.
+
+14. OPERATIONAL WORKFLOW
+
+A normal AquaTrace workflow begins with measurement collection at the station. The controller timestamps the reading, applies local validation, and attempts to transmit the data. The platform receives the measurement, stores the raw record, and then runs processing and quality checks.
+
+If a threshold rule is triggered, the platform creates or updates an alert. An operator may review the alert and acknowledge it. Field personnel may then inspect the relevant station or water location. When the triggering condition is no longer present and the alert is closed, its final state becomes resolved.
+
+The workflow separates measurement from interpretation. A high turbidity reading is a measured observation; determining its environmental cause requires additional investigation.
+
+15. KNOWN LIMITATIONS
+
+AquaTrace does not identify the cause of a water-quality change by itself. It measures selected variables and reports configured conditions.
+
+The standard station does not measure biological contamination, heavy metals, or water flow. These require additional instruments or laboratory analysis.
+
+The platform's automated quality flags are screening mechanisms. They do not replace laboratory validation or expert environmental assessment.
+
+16. GLOSSARY
+
+AquaTrace: Orbitalis' modular water-quality monitoring platform.
+
+Station ID: Unique identifier assigned to an AquaTrace monitoring station.
+
+Raw measurement: Measurement record preserved as received from a station.
+
+Processed measurement: Measurement record enriched with quality checks, normalized fields, or derived information.
+
+Quality flag: Label describing the automated status or condition of a measurement.
+
+MQTT: Lightweight messaging protocol used by AquaTrace for telemetry transmission.
+
+Alert threshold: Configured condition that causes the platform to generate or update an alert.
+
+Audit log: Record of selected administrative and engineering actions.
+
+Standard station: AquaTrace station containing temperature, electrical conductivity, turbidity, and dissolved oxygen sensors.
+
+Optional nitrate module: Additional sensor module for nitrate measurement.
+
+END OF KNOWLEDGE BASE
